@@ -12,7 +12,11 @@ dotenv.config({ quiet: true });
 const app = express();
 const PORT = process.env.PORT || 5001;
 
-const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:5173")
+const defaultOrigins = [
+  "http://localhost:5173",
+  "https://note-nest-eight-zeta.vercel.app",
+];
+const allowedOrigins = (process.env.CORS_ORIGIN || defaultOrigins.join(","))
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
