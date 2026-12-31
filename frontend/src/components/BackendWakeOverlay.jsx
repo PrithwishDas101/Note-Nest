@@ -1,3 +1,5 @@
+import { NotebookPen } from "lucide-react";
+
 const BackendWakeOverlay = ({ visible }) => {
   if (!visible) return null;
 
@@ -8,12 +10,8 @@ const BackendWakeOverlay = ({ visible }) => {
       aria-label="Connecting to NoteNest"
       aria-live="polite"
     >
-      <div className="wake-orbit" aria-hidden="true">
-        <span className="wake-orbit__ring wake-orbit__ring--outer" />
-        <span className="wake-orbit__ring wake-orbit__ring--inner" />
-        <span className="wake-orbit__core" />
-        <span className="wake-orbit__satellite wake-orbit__satellite--one" />
-        <span className="wake-orbit__satellite wake-orbit__satellite--two" />
+      <div className="wake-note" aria-hidden="true">
+        <NotebookPen className="wake-note__icon" strokeWidth={1.7} />
       </div>
     </div>
   );
