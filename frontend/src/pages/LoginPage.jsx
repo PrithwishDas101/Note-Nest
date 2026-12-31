@@ -47,8 +47,7 @@ const LoginPage = () => {
         if (data.session) {
           toast.success("Your NoteNest account is ready.");
         } else {
-          toast.success("Check your inbox to confirm your email, then sign in.");
-          setMode("signin");
+          toast.success("Your NoteNest account is ready.");
         }
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
@@ -163,7 +162,7 @@ const LoginPage = () => {
                   {busy ? <span className="loading loading-spinner loading-sm" /> : mode === "signup" ? "Create account" : "Sign in with email"}
                 </button>
               </form>
-              {mode === "signup" && <p className="mt-4 text-center text-xs leading-5 text-base-content/50">You may need to confirm your email before signing in.</p>}
+              
               <div className="mt-5 flex items-start gap-2.5 text-xs leading-5 text-base-content/50"><LockKeyhole className="mt-0.5 size-4 shrink-0 text-primary" /><p>Your notes are tied to your account. Only you can access them through NoteNest.</p></div>
             </>
           )}
