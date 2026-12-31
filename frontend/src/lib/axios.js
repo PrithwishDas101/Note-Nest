@@ -1,11 +1,16 @@
 import axios from "axios";
 import { supabase } from "./supabase.js";
 
-const BASE_URL = import.meta.env.MODE === "development"
-  ? "http://localhost:5001/api"
-  : "/api";
+const configuredApiUrl = import.meta.env.VITE_API_URL?.replace(/\/+$/, "");
+const API_ORIGIN = configuredApiUrl || (
+  import.meta.env.DEV ? "http://localhost:5001" : ""
+);
 
-const api = axios.create({ baseURL: BASE_URL });
+export const API_HEALTH_URL = `${API_ORIGIN}/health`;
+
+const api = axios.create({
+  baseURL: `${API_ORIGIN}/api`,
+});
 
 api.interceptors.request.use(async (config) => {
   if (!supabase) return config;
