@@ -1,8 +1,6 @@
 import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
-import path from "path";
-import { fileURLToPath } from "url";
 
 import notesRoutes from "./routes/notesRoutes.js";
 import { connectDB } from "./config/db.js";
@@ -13,12 +11,18 @@ dotenv.config({ quiet: true });
 
 const app = express();
 const PORT = process.env.PORT || 5001;
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const frontendDist = path.resolve(__dirname, "../../frontend/dist");
 
-if (process.env.NODE_ENV !== "production") {
-  app.use(cors({ origin: "http://localhost:5173" }));
-}
+const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:5173")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    return callback(new Error("Origin is not allowed by CORS"));
+  },
+}));
 
 app.use(express.json());
 
@@ -26,20 +30,17 @@ if (process.env.NODE_ENV === "production") {
   app.set("trust proxy", 1);
 }
 
+app.get("/health", (_req, res) => {
+  res.status(200).json({ status: "ok", service: "notenest-api" });
+});
+
 app.use("/api", rateLimiter);
 app.use("/api/notes", requireAuth, notesRoutes);
-
-if (process.env.NODE_ENV === "production") {
-  app.use(express.static(frontendDist));
-  app.get("*", (req, res) => {
-    res.sendFile(path.join(frontendDist, "index.html"));
-  });
-}
 
 connectDB()
   .then(() => {
     app.listen(PORT, () => {
-      console.log("Server started at PORT: " + PORT);
+      console.log("NoteNest API listening on port " + PORT);
     });
   })
   .catch((error) => {
