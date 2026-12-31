@@ -161,68 +161,25 @@ select {
   animation: wake-overlay-in 240ms ease-out both;
 }
 
-.wake-orbit {
-  position: relative;
+.wake-note {
+  display: grid;
   width: 76px;
   height: 76px;
-  display: grid;
   place-items: center;
+  color: hsl(145 65% 76%);
+  filter: drop-shadow(0 0 16px hsl(145 65% 65% / 0.28));
 }
 
-.wake-orbit__ring {
-  position: absolute;
-  border: 1px solid hsl(145 55% 72% / 0.24);
-  border-radius: 999px;
+.wake-note__icon {
+  width: 42px;
+  height: 42px;
+  transform-origin: center;
+  animation: wake-note-burst 2s ease-in-out infinite;
 }
 
-.wake-orbit__ring--outer {
-  inset: 2px;
-  border-top-color: hsl(145 65% 72% / 0.95);
-  border-right-color: hsl(145 65% 72% / 0.55);
-  animation: wake-spin 1.7s linear infinite;
-}
-
-.wake-orbit__ring--inner {
-  inset: 13px;
-  border-bottom-color: hsl(145 65% 72% / 0.9);
-  border-left-color: hsl(145 65% 72% / 0.5);
-  animation: wake-spin-reverse 1.25s linear infinite;
-}
-
-.wake-orbit__core {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: hsl(145 65% 72%);
-  box-shadow: 0 0 20px hsl(145 65% 72% / 0.7);
-}
-
-.wake-orbit__satellite {
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: hsl(145 65% 78%);
-  box-shadow: 0 0 12px hsl(145 65% 72% / 0.65);
-}
-
-.wake-orbit__satellite--one {
-  top: 5px;
-  right: 15px;
-}
-
-.wake-orbit__satellite--two {
-  bottom: 9px;
-  left: 11px;
-  opacity: 0.65;
-}
-
-@keyframes wake-spin {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes wake-spin-reverse {
-  to { transform: rotate(-360deg); }
+@keyframes wake-note-burst {
+  0%, 91%, 100% { transform: rotate(0deg); }
+  94% { transform: rotate(360deg); }
 }
 
 @keyframes wake-overlay-in {
