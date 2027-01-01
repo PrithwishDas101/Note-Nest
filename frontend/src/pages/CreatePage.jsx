@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, Check, FileText, Eye, PencilLine, RotateCcw, Sparkles } from "lucide-react";
 import toast from "react-hot-toast";
@@ -22,29 +22,36 @@ const CreatePage = () => {
   const [draftSaved, setDraftSaved] = useState(Boolean(initialDraft));
   const navigate = useNavigate();
 
-  const tags = parseTagInput(tagsInput);
+  const tags = useMemo(() => parseTagInput(tagsInput), [tagsInput]);
 
   useEffect(() => {
     if (initialDraft) toast.success("Your unfinished draft was restored.");
   }, [initialDraft]);
 
-  useEffect(() => {
-    if (!user?.id || loading) return;
-    const hasContent = title.trim() || content.trim() || (category.trim() && category.trim() !== "General") || tags.length;
+  const updateLocalDraft = (changes = {}) => {
+    if (!user?.id) return;
+
+    const nextTitle = changes.title ?? title;
+    const nextContent = changes.content ?? content;
+    const nextCategory = changes.category ?? category;
+    const nextTagsInput = changes.tagsInput ?? tagsInput;
+    const nextTags = parseTagInput(nextTagsInput);
+    const hasContent = nextTitle.trim() || nextContent.trim() ||
+      (nextCategory.trim() && nextCategory.trim() !== "General") || nextTags.length;
+
     if (!hasContent) {
       clearDraft(user.id, "new");
       setDraftSaved(false);
       return;
     }
 
-    const saved = writeDraft(user.id, "new", {
-      title,
-      content,
-      category,
-      tags,
-    });
-    setDraftSaved(saved);
-  }, [user?.id, title, content, category, tagsInput, loading]);
+    setDraftSaved(writeDraft(user.id, "new", {
+      title: nextTitle,
+      content: nextContent,
+      category: nextCategory,
+      tags: nextTags,
+    }));
+  };
 
   const discardDraft = () => {
     if (!window.confirm("Discard this unfinished draft?")) return;
@@ -139,7 +146,7 @@ const CreatePage = () => {
                 id="note-title"
                 type="text"
                 value={title}
-                onChange={(event) => setTitle(event.target.value)}
+                onChange={(event) => { const value = event.target.value; setTitle(value); updateLocalDraft({ title: value }); }}
                 maxLength={160}
                 placeholder="Give this thought a name"
                 autoFocus
@@ -154,7 +161,7 @@ const CreatePage = () => {
                     list="note-category-suggestions"
                     type="text"
                     value={category}
-                    onChange={(event) => setCategory(event.target.value)}
+                    onChange={(event) => { const value = event.target.value; setCategory(value); updateLocalDraft({ category: value }); }}
                     maxLength={40}
                     placeholder="General"
                     className="editor-field min-h-11 rounded-xl px-4 text-sm"
@@ -168,7 +175,7 @@ const CreatePage = () => {
                   <input
                     type="text"
                     value={tagsInput}
-                    onChange={(event) => setTagsInput(event.target.value)}
+                    onChange={(event) => { const value = event.target.value; setTagsInput(value); updateLocalDraft({ tagsInput: value }); }}
                     placeholder="e.g. Java, Exam, Ideas"
                     className="editor-field min-h-11 rounded-xl px-4 text-sm"
                     aria-describedby="note-tags-help"
@@ -193,7 +200,7 @@ const CreatePage = () => {
                 <textarea
                   id="note-content"
                   value={content}
-                  onChange={(event) => setContent(event.target.value)}
+                  onChange={(event) => { const value = event.target.value; setContent(value); updateLocalDraft({ content: value }); }}
                   placeholder={"Start anywhere...\n\nMarkdown is supported. Try # Heading, **bold**, - lists, or `code`."}
                   required
                   rows={12}
