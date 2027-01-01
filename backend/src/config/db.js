@@ -1,13 +1,13 @@
-import mongoose from "mongoose"
+import mongoose from "mongoose";
 
 export const connectDB = async () => {
-    try {
-        await mongoose.connect(process.env.MONGO_URI);
-        console.log("MONGODB CONNECTED");
+  if (!process.env.MONGO_URI) {
+    throw new Error("MONGO_URI is missing. Configure the backend environment before starting.");
+  }
 
-
-    } catch (error) {
-        console.error("Error Connecting to MONGODB", error);
-        process.exit(1); // exit with failure
-    }
-}
+  await mongoose.connect(process.env.MONGO_URI, {
+    serverSelectionTimeoutMS: 10000,
+    maxPoolSize: 10,
+  });
+  console.log("MongoDB connected.");
+};
