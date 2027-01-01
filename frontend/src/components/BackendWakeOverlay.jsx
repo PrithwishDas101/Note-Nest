@@ -4,7 +4,7 @@ const BackendWakeOverlay = ({ visible, checking, onRetry }) => {
   if (!visible) return null;
 
   return (
-    <div className="backend-wake-overlay" role="status" aria-live="polite">
+    <div data-theme="forest" className="backend-wake-overlay" role="status" aria-live="polite">
       <div className="backend-wake-card">
         <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">
           {checking ? <NotebookPen className="wake-note__icon size-4" strokeWidth={1.7} /> : <NotebookPen className="size-4" strokeWidth={1.7} />}
