@@ -47,7 +47,7 @@ const LoginPage = () => {
         if (data.session) {
           toast.success("Your NoteNest account is ready.");
         } else {
-          toast.success("Your NoteNest account is ready.");
+          toast.success("Check your inbox to confirm your email before signing in.");
         }
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
