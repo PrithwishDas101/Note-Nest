@@ -6,7 +6,7 @@ import api from "../lib/axios.js";
 import { formatDate } from "../lib/utills.js";
 import Navbar from "../components/Navbar.jsx";
 import MarkdownPreview from "../components/MarkdownPreview.jsx";
-import { useAuth } from "../context/AuthContext.jsx";
+import { useAuth } from "../context/useAuth.js";
 import { clearDraft, noteFields, parseTagInput, readDraft, sameNoteFields, writeDraft } from "../lib/noteDrafts.js";
 import { exportSingleNoteMarkdown } from "../lib/exportNotes.js";
 
