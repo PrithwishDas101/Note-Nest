@@ -53,7 +53,6 @@ const App = () => {
       retryTimer = setTimeout(checkBackend, attempts < 4 ? 5000 : 30000);
     };
 
-    setBackendReady(false);
     checkBackend();
 
     return () => {
@@ -80,7 +79,7 @@ const App = () => {
       <BackendWakeOverlay
         visible={!backendReady}
         checking={backendChecking}
-        onRetry={() => setRetryToken((value) => value + 1)}
+        onRetry={() => { setBackendReady(false); setBackendChecking(true); setRetryToken((value) => value + 1); }}
       />
     </div>
   );
