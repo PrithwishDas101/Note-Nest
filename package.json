@@ -1,11 +1,12 @@
 {
   "name": "notenest",
   "version": "1.0.0",
-  "description": "",
+  "description": "NoteNest web application",
   "main": "index.js",
   "scripts": {
     "build": "npm install --prefix backend",
-    "start": "npm run start --prefix backend"
+    "start": "npm run start --prefix backend",
+    "test": "npm test --prefix backend"
   },
   "repository": {
     "type": "git",
