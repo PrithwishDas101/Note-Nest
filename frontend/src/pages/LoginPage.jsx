@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { NotebookPen, ShieldCheck, LockKeyhole, Mail, Eye, EyeOff, ArrowLeft } from "lucide-react";
 import toast from "react-hot-toast";
-import { useAuth } from "../context/AuthContext.jsx";
+import { useAuth } from "../context/useAuth.js";
 import { supabase } from "../lib/supabase.js";
 
 const LoginPage = () => {
@@ -47,7 +47,7 @@ const LoginPage = () => {
         if (data.session) {
           toast.success("Your NoteNest account is ready.");
         } else {
-          toast.success("Your NoteNest account is ready.");
+          toast.success("Check your inbox to confirm your email before signing in.");
         }
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });

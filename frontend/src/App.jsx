@@ -11,32 +11,46 @@ import { API_HEALTH_URL } from "./lib/axios.js";
 
 const App = () => {
   const [backendReady, setBackendReady] = useState(false);
+  const [backendChecking, setBackendChecking] = useState(true);
+  const [retryToken, setRetryToken] = useState(0);
 
   useEffect(() => {
     let active = true;
     let retryTimer;
+    let timeoutTimer;
+    let attempts = 0;
 
     const checkBackend = async () => {
+      if (!active) return;
+      setBackendChecking(true);
+      const controller = new AbortController();
+      timeoutTimer = setTimeout(() => controller.abort(), 12000);
+
       try {
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 12000);
         const response = await fetch(API_HEALTH_URL, {
           method: "GET",
           cache: "no-store",
           signal: controller.signal,
         });
-        clearTimeout(timeout);
 
         if (response.ok) {
-          if (active) setBackendReady(true);
+          if (active) {
+            setBackendReady(true);
+            setBackendChecking(false);
+          }
           return;
         }
       } catch {
-        // Render may still be waking the free instance. Keep the app underneath
-        // the overlay and retry until the API health endpoint responds.
+        // The API may be waking up or temporarily unavailable.
+      } finally {
+        clearTimeout(timeoutTimer);
       }
 
-      if (active) retryTimer = setTimeout(checkBackend, 2200);
+      if (!active) return;
+      attempts += 1;
+      setBackendReady(false);
+      setBackendChecking(false);
+      retryTimer = setTimeout(checkBackend, attempts < 4 ? 5000 : 30000);
     };
 
     checkBackend();
@@ -44,8 +58,9 @@ const App = () => {
     return () => {
       active = false;
       clearTimeout(retryTimer);
+      clearTimeout(timeoutTimer);
     };
-  }, []);
+  }, [retryToken]);
 
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden scroll-smooth">
@@ -61,7 +76,11 @@ const App = () => {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
-      <BackendWakeOverlay visible={!backendReady} />
+      <BackendWakeOverlay
+        visible={!backendReady}
+        checking={backendChecking}
+        onRetry={() => { setBackendReady(false); setBackendChecking(true); setRetryToken((value) => value + 1); }}
+      />
     </div>
   );
 };

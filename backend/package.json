@@ -1,15 +1,22 @@
 {
-  "name": "backend",
+  "name": "notenest-api",
   "version": "1.0.0",
-  "description": "",
+  "description": "NoteNest REST API for authenticated note management.",
   "main": "src/server.js",
   "scripts": {
     "dev": "node --watch src/server.js",
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "test": "node --test"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "notenest",
+    "api",
+    "express",
+    "mongodb",
+    "supabase-auth"
+  ],
+  "author": "Prithwish Das",
+  "license": "UNLICENSED",
   "type": "module",
   "dependencies": {
     "cors": "^2.8.6",
@@ -19,5 +26,6 @@
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
-  }
+  },
+  "private": true
 }
