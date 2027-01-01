@@ -3,7 +3,6 @@ import { Search, SlidersHorizontal, NotebookText, Pin, Download, Trash2, RotateC
 import toast from "react-hot-toast";
 
 import Navbar from "../components/Navbar.jsx";
-import RateLimitedUI from "../components/RateLimitedUI.jsx";
 import NoteCard from "../components/NoteCard.jsx";
 import api from "../lib/axios.js";
 import NotesNotFound from "../components/NotesNotFound.jsx";
@@ -108,7 +107,6 @@ const HomePage = () => {
     <div className="min-h-screen bg-base-300">
       <Navbar />
       <main className="page-shell">
-        {rateLimited && <RateLimitedUI />}
         <div className="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:px-8">
           <section className="animate-fade-up mb-9 flex flex-col gap-7 md:mb-11 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
