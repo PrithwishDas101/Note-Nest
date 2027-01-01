@@ -59,11 +59,12 @@ const NoteDetailPage = () => {
     } finally {
       setLoading(false);
     }
-  }, [id, navigate, user?.id]);
+  }, [id, navigate, user]);
 
   useEffect(() => {
-    fetchNote();
+    const timer = setTimeout(() => fetchNote(), 0);
     return () => {
+      clearTimeout(timer);
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
     };
   }, [fetchNote]);
@@ -83,11 +84,11 @@ const NoteDetailPage = () => {
         setSaveStatus("draft");
       }
       return true;
-    } catch (error) {
+    } catch {
       setSaveStatus("offline");
       return false;
     }
-  }, [id, user?.id]);
+  }, [id, user]);
 
   useEffect(() => {
     if (!note || loading || !baselineRef.current) return;
@@ -105,17 +106,17 @@ const NoteDetailPage = () => {
       (fields.category || "General").trim().length > 40;
     if (invalidTags || invalidFields) {
       writeDraft(user?.id, id, fields);
-      setSaveStatus("invalid");
+      queueMicrotask(() => setSaveStatus("invalid"));
       return;
     }
 
     if (sameNoteFields(fields, baselineRef.current)) {
-      setSaveStatus("saved");
+      queueMicrotask(() => setSaveStatus("saved"));
       return;
     }
 
     writeDraft(user?.id, id, fields);
-    setSaveStatus("draft");
+    queueMicrotask(() => setSaveStatus("draft"));
 
     if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
     saveTimerRef.current = setTimeout(() => {
@@ -126,7 +127,7 @@ const NoteDetailPage = () => {
     return () => {
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
     };
-  }, [note?.title, note?.content, note?.category, tagsInput, loading, user?.id, id, tags, persistSnapshot]);
+  }, [note, tagsInput, loading, user, id, tags, persistSnapshot]);
 
   const handleSaveAndExit = async () => {
     if (!note || manualSaving) return;
