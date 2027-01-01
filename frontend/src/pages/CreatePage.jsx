@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 import api from "../lib/axios.js";
 import Navbar from "../components/Navbar.jsx";
 import MarkdownPreview from "../components/MarkdownPreview.jsx";
-import { useAuth } from "../context/AuthContext.jsx";
+import { useAuth } from "../context/useAuth.js";
 import { clearDraft, parseTagInput, readDraft, writeDraft } from "../lib/noteDrafts.js";
 
 const CATEGORY_SUGGESTIONS = ["General", "College", "Programming", "Personal", "Ideas", "Projects", "Work"];
