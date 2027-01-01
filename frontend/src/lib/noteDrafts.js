@@ -68,7 +68,7 @@ export function parseTagInput(value) {
       seen.add(key);
       return true;
     })
-    .slice(0, 11);
+    ;
 }
 
 export function noteFields(note) {
