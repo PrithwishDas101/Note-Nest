@@ -5,7 +5,6 @@ const noteSchema = new mongoose.Schema(
     ownerId: {
       type: String,
       required: true,
-      index: true,
     },
     title: {
       type: String,
