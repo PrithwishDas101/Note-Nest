@@ -67,8 +67,7 @@ export function parseTagInput(value) {
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
-    })
-    ;
+    });
 }
 
 export function noteFields(note) {
