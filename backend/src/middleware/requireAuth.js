@@ -22,10 +22,13 @@ const requireAuth = async (req, res, next) => {
         apikey: key,
         Authorization: "Bearer " + token,
       },
+      signal: AbortSignal.timeout(8000),
     });
 
     if (!response.ok) {
-      return res.status(401).json({ message: "Your session is invalid or expired. Please sign in again." });
+      return res.status(401).json({
+        message: "Your session is invalid or expired. Please sign in again.",
+      });
     }
 
     const user = await response.json();
@@ -37,7 +40,11 @@ const requireAuth = async (req, res, next) => {
     return next();
   } catch (error) {
     console.error("Supabase token verification failed:", error.message);
-    return res.status(503).json({ message: "Authentication service is temporarily unavailable." });
+    return res.status(503).json({
+      message: error.name === "TimeoutError"
+        ? "Authentication is taking too long. Please try again."
+        : "Authentication service is temporarily unavailable.",
+    });
   }
 };
 
