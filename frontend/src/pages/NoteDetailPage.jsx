@@ -167,14 +167,36 @@ const NoteDetailPage = () => {
 
   const handleMoveToTrash = async () => {
     if (!window.confirm("Move this note to trash? You can restore it later.")) return;
+    if (!note.title.trim() || !note.content.trim() || note.title.trim().length > 160 ||
+      note.content.trim().length > 100000 || (note.category || "General").trim().length > 40 ||
+      tags.length > 10 || tags.some((tag) => tag.length > 24)) {
+      toast.error("Fix the title, content, category, and tag limits before moving this note.");
+      return;
+    }
+
     setDeleting(true);
+    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    const fields = {
+      title: note.title.trim(),
+      content: note.content.trim(),
+      category: note.category?.trim() || "General",
+      tags,
+    };
+    writeDraft(user?.id, id, fields);
+
     try {
+      await saveQueueRef.current;
+      if (!sameNoteFields(fields, baselineRef.current)) {
+        const response = await api.put("/notes/" + id, fields);
+        baselineRef.current = noteFields(response.data);
+      }
       await api.post("/notes/" + id + "/trash");
       clearDraft(user?.id, id);
       toast.success("Note moved to trash.");
       navigate("/");
     } catch (error) {
-      toast.error(error.response?.data?.message || "Couldn't move this note to trash.");
+      setSaveStatus("offline");
+      toast.error(error.response?.data?.message || "Couldn't move this note to trash. Your current edits are kept locally.");
       setDeleting(false);
     }
   };
