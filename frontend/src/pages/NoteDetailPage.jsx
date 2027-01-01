@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { ArrowLeft, Check, Clock3, FileText, Trash2, Eye, PencilLine, Download, RotateCw } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -28,7 +28,7 @@ const NoteDetailPage = () => {
   const saveQueueRef = useRef(Promise.resolve());
   const navigate = useNavigate();
   const { id } = useParams();
-  const tags = parseTagInput(tagsInput);
+  const tags = useMemo(() => parseTagInput(tagsInput), [tagsInput]);
 
   const fetchNote = useCallback(async () => {
     setLoading(true);
