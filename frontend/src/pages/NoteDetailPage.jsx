@@ -99,6 +99,16 @@ const NoteDetailPage = () => {
     };
     latestFieldsRef.current = fields;
 
+    const invalidTags = tags.length > 10 || tags.some((tag) => tag.length > 24);
+    const invalidFields = fields.title.trim().length > 160 ||
+      fields.content.trim().length > 100000 ||
+      (fields.category || "General").trim().length > 40;
+    if (invalidTags || invalidFields) {
+      writeDraft(user?.id, id, fields);
+      setSaveStatus("invalid");
+      return;
+    }
+
     if (sameNoteFields(fields, baselineRef.current)) {
       setSaveStatus("saved");
       return;
@@ -203,6 +213,7 @@ const NoteDetailPage = () => {
     draft: "Draft saved on this device",
     saving: "Saving changes…",
     offline: "Couldn't sync · Draft kept on this device",
+    invalid: "Check title, category, and tag limits",
   }[saveStatus];
 
   return (
