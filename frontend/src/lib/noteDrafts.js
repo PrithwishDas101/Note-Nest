@@ -68,8 +68,7 @@ export function parseTagInput(value) {
       seen.add(key);
       return true;
     })
-    .slice(0, 10)
-    .map((tag) => tag.slice(0, 24));
+    .slice(0, 11);
 }
 
 export function noteFields(note) {
