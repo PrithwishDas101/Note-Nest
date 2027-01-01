@@ -40,7 +40,8 @@ const HomePage = () => {
   }, [showTrash]);
 
   useEffect(() => {
-    fetchNotes();
+    const timer = setTimeout(() => fetchNotes(), 0);
+    return () => clearTimeout(timer);
   }, [fetchNotes]);
 
   const categories = useMemo(() =>
